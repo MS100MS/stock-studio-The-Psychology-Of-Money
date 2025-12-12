@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Psychology of Money - Dark Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0A0E17;
+            --bg-dark-blue: #0F172A;
+            --primary-blue: #1D4ED8;
+            --electric-blue: #3B82F6;
+            --cyan: #06B6D4;
+            --yellow: #FBBF24;
+            --gold: #F59E0B;
+            --white: #F8FAFC;
+            --light-gray: #CBD5E1;
+            --card-bg: rgba(15, 23, 42, 0.8);
+            --card-border: rgba(59, 130, 246, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--white);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Animated Bubble Background */
+        .bubbles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.2), rgba(6, 182, 212, 0.1));
+            box-shadow: 0 0 40px rgba(59, 130, 246, 0.3);
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header-content {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(29, 78, 216, 0.7));
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 60px rgba(59, 130, 246, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.1) 0%, transparent 70%);
+            z-index: -1;
+        }
+        
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 30px rgba(59, 130, 246, 0.5);
+            line-height: 1.2;
+        }
+        
+        .title-part-1 {
+            color: var(--white);
+            font-size: 2.8rem;
+            display: block;
+        }
+        
+        .title-part-2 {
+            background: linear-gradient(to right, var(--electric-blue), var(--cyan), var(--yellow));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: block;
+            font-size: 3.5rem;
+            margin-top: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 20px auto 20px;
+            color: var(--light-gray);
+        }
+        
+        .author {
+            color: var(--yellow);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 1100px) {
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid var(--card-border);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--electric-blue), var(--cyan));
+        }
+        
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(59, 130, 246, 0.4);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+        
+        .card:nth-child(even):hover {
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 40px rgba(251, 191, 36, 0.4);
+            border-color: rgba(251, 191, 36, 0.6);
+        }
+        
+        .card:nth-child(even)::before {
+            background: linear-gradient(to right, var(--yellow), var(--gold));
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .card-number {
+            background: linear-gradient(135deg, var(--electric-blue), var(--cyan));
+            color: var(--bg-dark);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .card:nth-child(even) .card-number {
+            background: linear-gradient(135deg, var(--yellow), var(--gold));
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.3;
+        }
+        
+        .card-content {
+            font-size: 1.1rem;
+            color: var(--light-gray);
+            flex-grow: 1;
+            padding-left: 70px;
+        }
+        
+        .card-icon {
+            margin-top: 25px;
+            color: var(--cyan);
+            font-size: 2rem;
+            text-align: right;
+        }
+        
+        .card:nth-child(even) .card-icon {
+            color: var(--yellow);
+        }
+        
+        .key-takeaway {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 25px;
+            border-left: 4px solid var(--cyan);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:nth-child(even) .key-takeaway {
+            border-left-color: var(--yellow);
+        }
+        
+        .key-takeaway::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.05), transparent);
+            z-index: -1;
+        }
+        
+        .key-takeaway strong {
+            color: var(--cyan);
+        }
+        
+        .card:nth-child(even) .key-takeaway strong {
+            color: var(--yellow);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 20px;
+            margin-top: 40px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--electric-blue), var(--cyan), var(--yellow));
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            color: var(--light-gray);
+            line-height: 1.5;
+        }
+        
+        .highlight {
+            color: var(--yellow);
+            font-weight: 700;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 20px;
+            border: 1px solid var(--card-border);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            min-width: 200px;
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, var(--electric-blue), var(--cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: var(--light-gray);
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(59, 130, 246, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+            }
+        }
+        
+        .glow {
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(59, 130, 246, 0.5), 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(59, 130, 246, 0.8), 0 0 30px rgba(59, 130, 246, 0.6), 0 0 40px rgba(59, 130, 246, 0.4);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.2rem;
+            }
+            
+            .title-part-1 {
+                font-size: 1.8rem;
+            }
+            
+            .title-part-2 {
+                font-size: 2.2rem;
+            }
+            
+            .dashboard-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .card-title {
+                font-size: 1.3rem;
+            }
+            
+            .card-content {
+                padding-left: 0;
+                margin-top: 15px;
+            }
+            
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .card-number {
+                margin-bottom: 15px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .quote {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark-blue);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, var(--electric-blue), var(--cyan));
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, var(--cyan), var(--yellow));
+        }
+        
+        /* Floating Animation for Cards */
+        .float-animation {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        /* Book badge */
+        .book-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--yellow), var(--gold));
+            color: var(--bg-dark);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 15px;
+            box-shadow: 0 5px 15px rgba(251, 191, 36, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Bubble Background -->
+    <div class="bubbles" id="bubbles-container"></div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1 class="main-title">
+                    <span class="title-part-1">THE</span>
+                    <span class="title-part-2 glow">PSYCHOLOGY OF MONEY</span>
+                </h1>
+                <div class="book-badge">BY MORGAN HOUSEL</div>
+                <p class="subtitle">Timeless lessons on wealth, greed, and happiness from the bestselling financial philosophy book</p>
+            </div>
+        </header>
+        
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value">10</div>
+                <div class="stat-label">CORE PRINCIPLES</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">BEHAVIOR</div>
+                <div class="stat-label">OVER INTELLIGENCE</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">FREEDOM</div>
+                <div class="stat-label">ULTIMATE GOAL</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">TIME</div>
+                <div class="stat-label">GREATEST ASSET</div>
+            </div>
+        </div>
+        
+        <div class="dashboard-container">
+            <!-- Card 1 -->
+            <div class="card float-animation" style="animation-delay: 0s">
+                <div class="card-header">
+                    <div class="card-number pulse">01</div>
+                    <h2 class="card-title">Behavior Over Intelligence</h2>
+                </div>
+                <div class="card-content">
+                    <p>Financial success depends more on behavior—discipline, patience, and emotional control—than on intelligence or complex financial formulas. Market predictions matter less than how you react to them.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Master your emotions and cultivate consistent financial habits to achieve success.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="card float-animation" style="animation-delay: 0.2s">
+                <div class="card-header">
+                    <div class="card-number">02</div>
+                    <h2 class="card-title">The Power of Compounding</h2>
+                </div>
+                <div class="card-content">
+                    <p>Small, consistent investments over decades outperform big, risky bets. Time is the most powerful multiplier in wealth creation—let your money work for you through the magic of compounding.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Start investing early and consistently, letting time work its magic on your wealth.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3 -->
+            <div class="card float-animation" style="animation-delay: 0.4s">
+                <div class="card-header">
+                    <div class="card-number">03</div>
+                    <h2 class="card-title">Wealth Is What You Don't See</h2>
+                </div>
+                <div class="card-content">
+                    <p>True wealth is accumulated savings and investments, not luxury purchases or visible status symbols that drain future financial security. The wealthiest people often have modest lifestyles.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Focus on building assets rather than displaying wealth through consumption.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-eye-slash"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 4 -->
+            <div class="card float-animation" style="animation-delay: 0.6s">
+                <div class="card-header">
+                    <div class="card-number">04</div>
+                    <h2 class="card-title">Luck & Risk Are Inescapable</h2>
+                </div>
+                <div class="card-content">
+                    <p>Success stories often involve timing and opportunity; failure can result from uncontrollable factors. Acknowledge uncertainty in financial planning and be humble about your successes.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Be humble about successes and gracious about failures—luck plays a bigger role than we admit.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-dice"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 5 -->
+            <div class="card float-animation" style="animation-delay: 0.8s">
+                <div class="card-header">
+                    <div class="card-number">05</div>
+                    <h2 class="card-title">Tail Events Dominate</h2>
+                </div>
+                <div class="card-content">
+                    <p>A few extraordinary gains or losses shape long-term wealth. Focus on avoiding catastrophic mistakes rather than chasing extreme wins. Survival is more important than spectacular success.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Avoid ruin at all costs—survival in the market matters more than hitting home runs.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 6 -->
+            <div class="card float-animation" style="animation-delay: 1.0s">
+                <div class="card-header">
+                    <div class="card-number">06</div>
+                    <h2 class="card-title">Freedom Is The Ultimate Goal</h2>
+                </div>
+                <div class="card-content">
+                    <p>Money should buy autonomy and time, not just possessions. Financial independence equals control over life choices. The ultimate luxury is being able to wake up and decide how to spend your day.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Use money to gain control of your time and choices, which brings more happiness than material possessions.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-unlock"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 7 -->
+            <div class="card float-animation" style="animation-delay: 1.2s">
+                <div class="card-header">
+                    <div class="card-number">07</div>
+                    <h2 class="card-title">Define "Enough"</h2>
+                </div>
+                <div class="card-content">
+                    <p>Without a clear limit, greed leads to stress and poor decisions. Know your target and stick to it. The hardest financial skill is getting the goalpost to stop moving.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Define what "enough" means for you—more money beyond this point won't increase happiness.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 8 -->
+            <div class="card float-animation" style="animation-delay: 1.4s">
+                <div class="card-header">
+                    <div class="card-number">08</div>
+                    <h2 class="card-title">Behavior Beats Forecasting</h2>
+                </div>
+                <div class="card-content">
+                    <p>Market predictions are unreliable; consistent saving and disciplined investing matter more than timing the market. Focus on behaviors you can control: saving rate, diversification, and discipline.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Instead of trying to predict the future, focus on behaviors within your control.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 9 -->
+            <div class="card float-animation" style="animation-delay: 1.6s">
+                <div class="card-header">
+                    <div class="card-number">09</div>
+                    <h2 class="card-title">Margin of Safety</h2>
+                </div>
+                <div class="card-content">
+                    <p>Build buffers like emergency funds and insurance to handle unexpected shocks without derailing long-term goals. Optimize for resilience, not just returns.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> A margin of safety allows you to stay in the game during downturns and unexpected events.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 10 -->
+            <div class="card float-animation" style="animation-delay: 1.8s">
+                <div class="card-header">
+                    <div class="card-number">10</div>
+                    <h2 class="card-title">Happiness Over Maximum Returns</h2>
+                </div>
+                <div class="card-content">
+                    <p>Money is a tool for peace of mind and security, not ego-driven competition. Prioritize stability over chasing maximum returns. The purpose of wealth is to fund a good life.</p>
+                    <div class="key-takeaway">
+                        <p><strong>KEY INSIGHT:</strong> Peace of mind is worth more than extra percentage points of returns that come with higher risk.</p>
+                    </div>
+                    <div class="card-icon">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p class="quote">"Doing well with money has a little to do with how smart you are and a lot to do with how you <span class="highlight">behave</span>."</p>
+            <div class="author">— MORGAN HOUSEL, THE PSYCHOLOGY OF MONEY —</div>
+        </footer>
+    </div>
+    
+    <script>
+        // Create animated bubbles
+        document.addEventListener('DOMContentLoaded', function() {
+            const bubblesContainer = document.getElementById('bubbles-container');
+            const bubbleCount = 20;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Random size between 20px and 120px
+                const size = Math.random() * 100 + 20;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // Random position
+                bubble.style.left = `${Math.random() * 100}%`;
+                
+                // Random animation delay and duration
+                const delay = Math.random() * 15;
+                const duration = 15 + Math.random() * 20;
+                bubble.style.animationDelay = `${delay}s`;
+                bubble.style.animationDuration = `${duration}s`;
+                
+                // Random opacity
+                bubble.style.opacity = Math.random() * 0.6 + 0.1;
+                
+                bubblesContainer.appendChild(bubble);
+            }
+            
+            // Add interactive hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            let activeCard = null;
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    if (activeCard && activeCard !== this) {
+                        activeCard.style.transform = 'scale(0.98)';
+                        activeCard.style.zIndex = '1';
+                    }
+                    
+                    this.style.transform = 'translateY(-15px) scale(1.03)';
+                    this.style.zIndex = '10';
+                    activeCard = this;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                    this.style.zIndex = '1';
+                    
+                    if (activeCard === this) {
+                        activeCard = null;
+                    }
+                });
+                
+                // Add click effect
+                card.addEventListener('click', function() {
+                    this.style.transform = 'translateY(-15px) scale(0.98)';
+                    setTimeout(() => {
+                        this.style.transform = 'translateY(-15px) scale(1.03)';
+                    }, 150);
+                });
+            });
+            
+            // Add scroll animation for cards
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+            
+            // Add glowing effect to stats on hover
+            const stats = document.querySelectorAll('.stat-item');
+            stats.forEach(stat => {
+                stat.addEventListener('mouseenter', function() {
+                    const value = this.querySelector('.stat-value');
+                    value.classList.add('glow');
+                });
+                
+                stat.addEventListener('mouseleave', function() {
+                    const value = this.querySelector('.stat-value');
+                    value.classList.remove('glow');
+                });
+            });
+            
+            // Create additional floating elements
+            const floatingElements = document.createElement('div');
+            floatingElements.className = 'floating-elements';
+            document.body.appendChild(floatingElements);
+            
+            // Add some random floating shapes
+            const shapes = ['$', '↑', '●', '★', '◈', '✓'];
+            for (let i = 0; i < 8; i++) {
+                const shape = document.createElement('div');
+                shape.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                shape.style.position = 'fixed';
+                shape.style.color = i % 2 === 0 ? 'rgba(59, 130, 246, 0.3)' : 'rgba(251, 191, 36, 0.3)';
+                shape.style.fontSize = `${Math.random() * 30 + 20}px`;
+                shape.style.left = `${Math.random() * 100}%`;
+                shape.style.top = `${Math.random() * 100}%`;
+                shape.style.zIndex = '-1';
+                shape.style.pointerEvents = 'none';
+                shape.style.animation = `floating ${10 + Math.random() * 20}s infinite ease-in-out`;
+                shape.style.animationDelay = `${Math.random() * 10}s`;
+                
+                floatingElements.appendChild(shape);
+            }
+            
+            // Make "THE" pulse gently
+            const theElement = document.querySelector('.title-part-1');
+            setInterval(() => {
+                theElement.style.transform = 'scale(1.05)';
+                theElement.style.textShadow = '0 0 20px rgba(255, 255, 255, 0.7)';
+                setTimeout(() => {
+                    theElement.style.transform = 'scale(1)';
+                    theElement.style.textShadow = 'none';
+                }, 500);
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
